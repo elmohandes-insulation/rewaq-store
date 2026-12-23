@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>السلة والطلب | متجر رِواق</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="cart">
+
+<div class="topbar">شحن مجاني للطلبات فوق <b>1000 ج.م</b> — والدفع عند الاستلام في كل المحافظات</div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <img class="brand-mark" src="assets/img/logo.svg" alt="">
+      <span>رِواق<small>منتجات منزلية وهدايا</small></span>
+    </a>
+    <nav class="main-nav">
+      <a href="index.html">الرئيسية</a>
+      <a href="shop.html">المنتجات</a>
+      <a href="shop.html?cat=عطور">عطور</a>
+      <a href="shop.html?cat=هدايا">هدايا</a>
+      <a href="https://wa.me/201099858642" target="_blank" rel="noopener">كلّمنا</a>
+    </nav>
+    <a class="cart-link" href="cart.html">🛍️ السلة <span class="cart-count" data-cart-count data-empty="1">0</span></a>
+  </div>
+</header>
+
+<div class="wrap crumbs"><a href="index.html">الرئيسية</a><span>/</span>السلة والطلب</div>
+
+<div class="wrap">
+  <div class="cart-layout">
+    <div>
+      <div class="section-head" style="margin:18px 0 16px">
+        <div>
+          <h2 style="font-size:24px">سلة المشتريات</h2>
+          <p>راجع طلبك، وبعدين اكتب بياناتك وابعته على واتساب.</p>
+        </div>
+      </div>
+      <div id="cart-items"></div>
+      <a class="btn btn-ghost" href="shop.html" style="margin-top:6px">+ أضف منتجات تانية</a>
+    </div>
+
+    <aside class="summary">
+      <h2>ملخص الطلب</h2>
+      <div id="summary-lines"></div>
+
+      <form id="order-form" novalidate>
+        <div class="form-title">بيانات التوصيل</div>
+        <div class="field">
+          <label for="f-name">الاسم بالكامل</label>
+          <input id="f-name" name="name" type="text" placeholder="مثال: أحمد محمد" autocomplete="name">
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="f-phone">رقم الموبايل</label>
+            <input id="f-phone" name="phone" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" autocomplete="tel">
+          </div>
+          <div class="field">
+            <label for="f-gov">المحافظة</label>
+            <select id="f-gov" name="gov">
+              <option value="">اختار المحافظة</option>
+              <option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option>
+              <option>القليوبية</option><option>الدقهلية</option><option>الشرقية</option>
+              <option>الغربية</option><option>المنوفية</option><option>البحيرة</option>
+              <option>كفر الشيخ</option><option>دمياط</option><option>بورسعيد</option>
+              <option>الإسماعيلية</option><option>السويس</option><option>شمال سيناء</option>
+              <option>جنوب سيناء</option><option>بني سويف</option><option>الفيوم</option>
+              <option>المنيا</option><option>أسيوط</option><option>سوهاج</option>
+              <option>قنا</option><option>الأقصر</option><option>أسوان</option>
+              <option>البحر الأحمر</option><option>الوادي الجديد</option><option>مطروح</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-addr">العنوان بالتفصيل</label>
+          <textarea id="f-addr" name="addr" placeholder="الشارع، رقم العمارة، الدور، علامة مميزة"></textarea>
+        </div>
+        <div class="field">
+          <label for="f-notes">ملاحظات (اختياري)</label>
+          <input id="f-notes" name="notes" type="text" placeholder="مثال: يتغلّف كهدية">
+        </div>
+        <input type="hidden" id="order-total" name="total">
+        <button class="btn btn-wa btn-block" id="place-order" type="submit">أرسل الطلب على واتساب</button>
+        <p class="wa-hint">هيتفتح واتساب برسالة فيها كل تفاصيل الطلب — ابعت الرسالة وهنأكد معاك.</p>
+        <p class="wa-hint" id="send-hint" style="color:#2E7D4F;font-weight:700"></p>
+      </form>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html"><img class="brand-mark" src="assets/img/logo.svg" alt=""><span>رِواق<small>منتجات منزلية وهدايا</small></span></a>
+        <p>حاجات مختارة للبيت والهدايا — بنختار كل حاجة بنفسنا ونجربها قبل ما تنزل المتجر.</p>
+      </div>
+      <div>
+        <h4>المتجر</h4>
+        <ul>
+          <li><a href="shop.html">كل المنتجات</a></li>
+          <li><a href="shop.html?cat=ديكور">ديكور البيت</a></li>
+          <li><a href="shop.html?cat=مطبخ">مطبخ</a></li>
+          <li><a href="shop.html?cat=هدايا">هدايا</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>تواصل معانا</h4>
+        <ul>
+          <li><a href="https://wa.me/201099858642" target="_blank" rel="noopener">واتساب: 0109 985 8642</a></li>
+          <li>من السبت للخميس — 10 ص لـ 8 م</li>
+          <li><a href="cart.html">سلة المشتريات</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-note">
+      <span>© 2026 متجر رِواق — كل الحقوق محفوظة.</span>
+      <span>نموذج تجريبي لعرض شكل المتجر — المنتجات والأسعار للعرض فقط.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="products.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
