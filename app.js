@@ -237,7 +237,7 @@
 
   function buildOrderMessage(t, c) {
     var L = [];
-    L.push("طلب جديد من " + STORE.name + " 🛍️");
+    L.push("طلب جديد من " + STORE.name);
     L.push("");
     t.lines.forEach(function (l, i) {
       L.push((i + 1) + ") " + l.p.name + " × " + l.qty + " = " + money(l.total));
