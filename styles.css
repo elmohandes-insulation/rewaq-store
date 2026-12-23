@@ -42,7 +42,7 @@ button{font-family:inherit}
 .hero-points li{display:flex;align-items:center;gap:8px}
 .hero-points li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--clay);flex:none}
 .hero-art{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
-.hero-art a{background:#fff;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);transition:.2s}
+.hero-art a{display:block;background:#fff;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);transition:.2s}
 .hero-art a:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
 .hero-art img{width:100%;aspect-ratio:1/1;object-fit:cover}
 .hero-art a:nth-child(2),.hero-art a:nth-child(4){margin-top:22px}
