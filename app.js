@@ -194,7 +194,7 @@
         ? '<div class="sum-line"><span>الشحن</span><span class="free">مجاني</span></div>'
         : '<div class="sum-line"><span>الشحن</span><span>' + money(t.shipping) + "</span></div>";
       var hint = t.sub < STORE.freeOver && t.sub > 0
-        ? '<div class="sum-line" style="font-size:12px;color:#8A5A32"><span>باقي ' + money(STORE.freeOver - t.sub) + " وتاخد شحن مجاني</span><span></span></div>" : "";
+        ? '<div class="sum-line" style="font-size:12px;color:#A9E63F"><span>باقي ' + money(STORE.freeOver - t.sub) + " وتاخد شحن مجاني</span><span></span></div>" : "";
       sumHost.innerHTML =
         '<div class="sum-line"><span>عدد القطع</span><span>' + t.qty + "</span></div>" +
         '<div class="sum-line"><span>الإجمالي الفرعي</span><span>' + money(t.sub) + "</span></div>" +
